@@ -993,6 +993,54 @@ dom.btnDownload.addEventListener('click', async () => {
 });
 
 /* ─────────────────────────────────────────────
+   HEART FIREWORKS 🎆
+───────────────────────────────────────────── */
+const HEART_CHARS  = ['♥','❤','💕','💖','💗','💓','💞'];
+const HEART_COLORS = ['#ff4d6d','#ff85a1','#ff006e','#fb5607','#ff477e','#c9184a','#ff8fa3','#ffb3c1'];
+
+document.getElementById('btn-hearts').addEventListener('click', e => {
+  const btn = e.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const ox = rect.left + rect.width  / 2;
+  const oy = rect.top  + rect.height / 2;
+  const count = 28 + Math.floor(Math.random() * 14); // 28-42 hearts
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart-particle';
+    el.textContent = HEART_CHARS[Math.floor(Math.random() * HEART_CHARS.length)];
+
+    const angle  = (Math.random() * 360) * (Math.PI / 180);
+    const dist   = 120 + Math.random() * 280;
+    const tx     = Math.cos(angle) * dist;
+    const ty     = Math.sin(angle) * dist - Math.random() * 120; // bias upward
+    const dur    = 0.7 + Math.random() * 0.8;
+    const r0     = (Math.random() - 0.5) * 40  + 'deg';
+    const r1     = (Math.random() - 0.5) * 360 + 'deg';
+    const sf     = 0.3 + Math.random() * 0.8;
+    const size   = 16 + Math.floor(Math.random() * 20);
+    const delay  = Math.random() * 0.15;
+
+    el.style.cssText = `
+      left: ${ox}px; top: ${oy}px;
+      color: ${HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]};
+      font-size: ${size}px;
+      --tx: ${tx}px; --ty: ${ty}px;
+      --r0: ${r0}; --r1: ${r1};
+      --sf: ${sf}; --dur: ${dur}s;
+      animation-delay: ${delay}s;
+    `;
+
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+
+  // Little shake on the button itself
+  btn.style.transform = 'scale(1.4) rotate(-10deg)';
+  setTimeout(() => { btn.style.transform = ''; }, 200);
+});
+
+/* ─────────────────────────────────────────────
    INIT
 ───────────────────────────────────────────── */
 function init() {

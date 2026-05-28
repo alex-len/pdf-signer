@@ -709,6 +709,28 @@ body {
 }
 .placing-hint.visible { opacity: 1; }
 
+/* ── Heart fireworks ── */
+#btn-hearts { transition: transform .15s; }
+#btn-hearts:hover { transform: scale(1.2); }
+#btn-hearts:active { transform: scale(0.9); }
+
+.heart-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 22px;
+  line-height: 1;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: heart-fly var(--dur, 1s) ease-out forwards;
+}
+
+@keyframes heart-fly {
+  0%   { transform: translate(0, 0) rotate(var(--r0)) scale(1);   opacity: 1; }
+  60%  { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) rotate(var(--r1)) scale(var(--sf)); opacity: 0; }
+}
+
 /* Cursor ghost (signature attached to cursor) */
 .cursor-ghost {
   position: fixed;
